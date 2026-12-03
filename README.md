@@ -64,6 +64,16 @@ mvn install:install-file "-Dfile=target/reader-engine-1.0.0.jar" "-DgroupId=cn.k
 </dependency>
 ```
 
+运行时需提供 `commons-lang3 3.15+`：jar 内不再打包它（编译期以 `provided` 使用），由宿主统一提供一份，避免与宿主版本冲突。
+
+```xml
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-lang3</artifactId>
+    <version>3.19.0</version>
+</dependency>
+```
+
 ### 3. 使用
 
 ```java
